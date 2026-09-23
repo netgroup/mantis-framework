@@ -10,7 +10,7 @@ This repository is the entry point for the MANTIS toolchain.
 
 - `tracer/`: Windows kernel-level tracer for attributing network activity to malware-related processes and threads.
 - `scaler/`: orchestration layer for large-scale malware execution and trace collection across controlled Windows virtual machines.
-- `mixer/`: trace composition tool for building labeled datasets by combining malware traces with benign background traffic (to be added as a submodule).
+- `mixer/`: trace composition tool for building labeled datasets by combining malware traces with benign background traffic.
 - `datasets/`: metadata, descriptors, checksums, and download instructions for released MANTIS datasets.
 - `experiments/`: experimental artifacts used to evaluate MANTIS.
 - `docs/`: documentation for installing, configuring, and using the framework.

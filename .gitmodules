@@ -4,3 +4,6 @@
 [submodule "scaler"]
 	path = scaler
 	url = https://github.com/netgroup/mantis-scaler.git
+[submodule "mixer"]
+	path = mixer
+	url = https://github.com/netgroup/mantis-mixer.git
