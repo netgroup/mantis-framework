@@ -1,0 +1,6 @@
+[submodule "tracer"]
+	path = tracer
+	url = https://github.com/netgroup/mantis-tracer.git
+[submodule "scaler"]
+	path = scaler
+	url = https://github.com/netgroup/mantis-scaler.git

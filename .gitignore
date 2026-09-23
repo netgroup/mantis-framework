@@ -1,0 +1,9 @@
+.DS_Store
+*.pdf
+*.pcap
+*.pcapng
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.7z
