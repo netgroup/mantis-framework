@@ -1,5 +1,6 @@
 # MANTIS
 
+[![License: MIT](https://img.shields.io/badge/license-MIT-2ea44f)](LICENSE)
 [![Malware captures: 2,875](https://img.shields.io/badge/malware_captures-2%2C875-d73a49)](#datasets)
 [![Target: Windows malware](https://img.shields.io/badge/target-Windows_malware-0078d4)](#tools)
 [![Paper: link coming soon](https://img.shields.io/badge/paper-link_coming_soon-8250df)](#paper-and-citation)
@@ -90,3 +91,7 @@ MANTIS is developed at the CNIT NAM Lab and the University of Rome Tor Vergata.
 - Pierpaolo Loreti ([@pierpaolo-loreti](https://github.com/pierpaolo-loreti))
 
 Thanks also to [@d3af90d](https://github.com/d3af90d) and [@Hastatus12](https://github.com/Hastatus12) for their code contributions.
+
+## License
+
+The MANTIS tools are released under the [MIT License](LICENSE).
