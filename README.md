@@ -1,65 +1,92 @@
-# MANTIS Framework
+# MANTIS
 
-MANTIS is a framework for accurate attribution, collection, and composition of malware network traffic datasets. It supports reproducible research on network security systems, including traffic analysis, intrusion detection, malware communication analysis, and dataset-driven evaluation.
+[![Malware captures: 2,875](https://img.shields.io/badge/malware_captures-2%2C875-d73a49)](#datasets)
+[![Target: Windows malware](https://img.shields.io/badge/target-Windows_malware-0078d4)](#tools)
+[![Paper: link coming soon](https://img.shields.io/badge/paper-link_coming_soon-8250df)](#paper-and-citation)
 
-This repository is the public entry point for the MANTIS toolchain and released datasets. It links the tool components as Git submodules and documents the dataset repositories consumed by the mixer.
+MANTIS (MAlware Network Traces Identification System) is a set of tools for generating network traffic datasets from malware samples, reliably and automatically.
 
-## Repository Structure
+> [!TIP]
+> **Want to use the datasets?** Use the [MANTIS Mixer](https://github.com/netgroup/mantis-mixer) to generate the labeled traces you want.
 
-This repository is the entry point for the MANTIS toolchain.
+MANTIS runs Windows malware in controlled virtual machines and identifies which packets the malware sent, even when it injects code into legitimate processes. It separates them from everything else the machine sends.
 
-- `tracer/`: Windows kernel-level tracer for attributing network activity to malware-related processes and threads.
-- `scaler/`: orchestration layer for large-scale malware execution and trace collection across controlled Windows virtual machines.
-- `mixer/`: trace composition tool for building labeled datasets by combining malware traces with benign background traffic.
-- `datasets/`: metadata, descriptors, checksums, and download instructions for released MANTIS datasets.
-- `experiments/`: experimental artifacts used to evaluate MANTIS.
-- `docs/`: documentation for installing, configuring, and using the framework.
+[Tools](#tools) · [Datasets](#datasets) · [Create a new dataset](#create-a-new-dataset) · [Paper and citation](#paper-and-citation)
 
-Tool components are maintained as independent repositories and included here as Git submodules.
+## Tools
+
+MANTIS has three components: the **Tracer** identifies the malware's traffic, the **Scaler** repeats the analysis on many samples, and the **Mixer** combines the traces you choose into one labeled trace.
+
+### Tracer: attribute the traffic
+
+![Good and malicious processes share one network port. MANTIS separates the packets sent by the malware.](assets/tracer.svg)
+
+An infected machine also sends traffic from Windows and from legitimate applications, so not all of it belongs to the malware. Looking only at the malware process misses traffic, because malware can inject code into other processes.
+
+The [Tracer](https://github.com/netgroup/mantis-tracer) is a Windows kernel driver that follows a malware execution across processes and threads, including child processes and injected code. It logs the network sockets they open and close. MANTIS uses these logs to find the malware's packets in the full capture.
+
+### Scaler: analyze a whole collection
+
+[![A malware collection is distributed to many virtual machines, which produce one traffic trace per sample.](assets/scaler.svg)](https://github.com/netgroup/mantis-scaler)
+
+The [Scaler](https://github.com/netgroup/mantis-scaler) distributes a malware collection across a pool of Windows virtual machines. It captures their traffic, combines it with the Tracer logs, and saves one trace per sample.
+
+### Mixer: compose your own trace
+
+[![Three traces are chosen from a list and mixed into one labeled trace.](assets/mixer.svg)](https://github.com/netgroup/mantis-mixer)
+
+The [Mixer](https://github.com/netgroup/mantis-mixer) lets you choose malware and background traces and mix them. It produces one PCAP file and a CSV file with a label for each packet.
 
 ## Datasets
 
-Large packet captures are maintained in dedicated dataset repositories rather than inside this framework repository. The mixer consumes repository descriptor files that list the available traces, metadata, checksums, and PCAP locations.
+Use the [MANTIS Mixer](https://github.com/netgroup/mantis-mixer) to create a labeled trace from one or more datasets. Its repository explains how to install and use it.
 
-Released datasets:
+These datasets are available:
 
-- `MANTIS-001`: malware traffic traces generated from the Bazar 2025-08 collection.
-- `MANTIS-002`: malware traffic traces generated from the VirusSign 2024-06-09 collection.
-- `background`: benign background traffic traces used for dataset composition and evaluation.
+| Dataset | Source | Captures | Packets |
+| --- | --- | ---: | ---: |
+| [**MANTIS-001**](https://github.com/netgroup/bazaar-2025-08-trace) | Malware from the Bazaar collection, August 2025 | 2,652 | 1,943,316 |
+| [**MANTIS-002**](https://github.com/netgroup/virussign-traces) | Malware from the VirusSign collection, June 2024 | 223 | 232,572 |
+| [**Background**](https://github.com/netgroup/background-trace) | Outlook, Skype, Teams, and web browsing on Windows 11 | 6 | 243,661 |
 
-Current dataset repositories:
+The malware datasets contain packet captures, not malware executables. Each repository includes a YAML file that describes every capture.
 
-- <https://github.com/netgroup/bazaar-2025-08-trace>
-- <https://github.com/netgroup/virussign-traces>
-- <https://github.com/netgroup/background-trace>
+A malware label tells you which malware execution generated a packet, not whether the packet is harmful. For example, malware may contact a legitimate website to check its connection.
 
-## Getting Started
+## Create a new dataset
 
-Clone the repository with submodules:
-
-```bash
-git clone --recursive https://github.com/netgroup/mantis-framework.git
-```
-
-If the repository was cloned without submodules:
+To collect traffic from your own malware samples, install the [Tracer](https://github.com/netgroup/mantis-tracer) in a Windows virtual machine, then set up the [Scaler](https://github.com/netgroup/mantis-scaler). To download all the tools together:
 
 ```bash
-git submodule update --init --recursive
+git clone --recurse-submodules https://github.com/netgroup/mantis-framework.git
 ```
 
-## Citation
+**Have you created a new dataset with MANTIS?** Tell us in the [mantis-research group](https://groups.google.com/g/mantis-research) or write to [mantis-research@googlegroups.com](mailto:mantis-research@googlegroups.com).
 
-If you use MANTIS, its tools, or its datasets in academic work, please cite the associated paper. A temporary archive/preprint citation can be used until the final IEEE TNSM article is available; this README will be updated with the final reference after publication.
+## Paper and citation
+
+MANTIS is described in the manuscript *Accurate Attribution of Malware Network Traffic for Evolving Security Datasets*. The link will be added here when a public version is available.
 
 ```bibtex
-@article{mantis,
-  title   = {Accurate Attribution of Malware Network Traffic for Evolving Security Datasets},
-  author  = {...},
-  journal = {IEEE Transactions on Network and Service Management},
-  year    = {2026}
+@misc{mantis,
+  title  = {Accurate Attribution of Malware Network Traffic for Evolving Security Datasets},
+  author = {Bracciale, Lorenzo and Sidoretti, Giulio and Calavaro, Marco and Di Gaetano, Eugenio and Mayer, Andrea and Salsano, Stefano and Bianchi, Giuseppe and Loreti, Pierpaolo},
+  year   = {2026},
+  note   = {Manuscript}
 }
 ```
 
-## License
+## Contributors
 
-License information for each component is provided in the corresponding submodule. Dataset usage terms are provided in each dataset folder.
+MANTIS is developed at the CNIT NAM Lab and the University of Rome Tor Vergata.
+
+- Lorenzo Bracciale ([@lorenzobracciale](https://github.com/lorenzobracciale))
+- Giulio Sidoretti ([@giulio-sido](https://github.com/giulio-sido))
+- Marco Calavaro ([@IlConteCvma](https://github.com/IlConteCvma))
+- Eugenio Di Gaetano ([@EugenioDiGaetano](https://github.com/EugenioDiGaetano))
+- Andrea Mayer ([@skorpion17](https://github.com/skorpion17))
+- Stefano Salsano ([@StefanoSalsano](https://github.com/StefanoSalsano))
+- Giuseppe Bianchi
+- Pierpaolo Loreti ([@pierpaolo-loreti](https://github.com/pierpaolo-loreti))
+
+Thanks also to [@d3af90d](https://github.com/d3af90d) and [@Hastatus12](https://github.com/Hastatus12) for their code contributions.
