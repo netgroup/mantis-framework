@@ -48,7 +48,7 @@ These datasets are available:
 | --- | --- | ---: | ---: |
 | [**MANTIS-001**](https://github.com/netgroup/bazaar-2025-08-trace) | Malware from the Bazaar collection, August 2025 | 2,652 | 1,943,316 |
 | [**MANTIS-002**](https://github.com/netgroup/virussign-traces) | Malware from the VirusSign collection, June 2024 | 223 | 232,572 |
-| [**Background**](https://github.com/netgroup/background-trace) | Outlook, Skype, Teams, and web browsing on Windows 11 | 6 | 243,661 |
+| [**Background**](https://github.com/netgroup/background-trace) | Outlook, Skype, Teams, and web browsing on Windows 11 | 6 | 205,748 |
 
 The malware datasets contain packet captures, not malware executables. Each repository includes a YAML file that describes every capture.
 
