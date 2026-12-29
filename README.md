@@ -1,5 +1,6 @@
 # MANTIS
 
+[![MANTIS](assets/mantis.svg)](https://github.com/netgroup/mantis-framework)
 [![License: MIT](https://img.shields.io/badge/license-MIT-2ea44f)](LICENSE)
 [![Malware captures: 2,875](https://img.shields.io/badge/malware_captures-2%2C875-d73a49)](#datasets)
 [![Target: Windows malware](https://img.shields.io/badge/target-Windows_malware-0078d4)](#tools)
